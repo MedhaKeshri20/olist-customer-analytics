@@ -1,0 +1,46 @@
+             order_id             | n 
+----------------------------------+---
+ c88b1d1b157a9999ce368f218a407141 | 3
+ 03c939fd7fd3b38f8485a0f95798f1f6 | 3
+ 8e17072ec97ce29f0e1f111e598b0c85 | 3
+ df56136b8031ecd28e200bb18e6ddb2e | 3
+ b69113e2cb7e946f2aca03d4eab65c0f | 2
+ 61b2314bd576f3d792e46e1d56e51ee6 | 2
+ b9a528ec4ad891d009b3dc50588218f1 | 2
+ 95287dc5df93f25b90309d5acddbe02e | 2
+ fa350da9efbba83c2957b629bf6c2c7c | 2
+ a89773db642a632c5cf8534ce1a49b28 | 2
+(10 rows)
+
+ order_status | orders 
+--------------+--------
+ delivered    |  96478
+ shipped      |   1107
+ canceled     |    625
+ unavailable  |    609
+ invoiced     |    314
+ processing   |    301
+ created      |      5
+ approved     |      2
+(8 rows)
+
+ total_orders | has_purchase_ts | has_delivered_ts 
+--------------+-----------------+------------------
+        99441 |           99441 |            96476
+(1 row)
+
+DROP TABLE
+SELECT 98666
+DROP TABLE
+SELECT 98673
+psql:sql/02_cleaning.sql:66: ERROR:  cannot drop table fct_orders because other objects depend on it
+DETAIL:  view v_cohort_activity depends on table fct_orders
+view v_rfm depends on table fct_orders
+view v_customer_value depends on table fct_orders
+HINT:  Use DROP ... CASCADE to drop the dependent objects too.
+psql:sql/02_cleaning.sql:84: ERROR:  relation "fct_orders" already exists
+ unique_customers | orders | pct_repeat_orders 
+------------------+--------+-------------------
+            93358 |  96478 |              3.23
+(1 row)
+

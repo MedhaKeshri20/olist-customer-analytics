@@ -1,0 +1,8 @@
+# Raw data — download from Kaggle, don't commit
+data/*.csv
+
+# OS / editor cruft
+.DS_Store
+*.swp
+.idea/
+.vscode/
